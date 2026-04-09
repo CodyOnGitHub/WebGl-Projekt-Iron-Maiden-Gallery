@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <title>Iron Maiden Gallery</title>
+        <meta charset="utf-8">
+        <script type="module" src="./javascript/main.js"></script>
+        <link rel="stylesheet" type="text/css" href="index.css"/>
+        <link rel="shortcut icon" href="">
+    </head>
+    <body scroll="no" style="overflow: hidden">
+
+      <div class="content-wrapper">
+        <div id="vertical-text">IRON MAIDEN</div>
+        
+        <div id="pauseText"></div>#
+        
+        
+        <!-- Seitenmenü, das mit Taste P ein- und ausfährt -->
+        <div id="sideMenu">
+          <div id="menuContent">
+            <div id="header">Settings</div>
+            <br>
+            <div id="SliderBlock">
+              <div id="divider">________________________________Canvas_________________________________</div>
+              <label for="res">Choose a Resolution and Size for Canvas:</label>
+              <select name="resolution" id="res">
+                <option value="240p">426 x 240</option>
+                <option value="360p">640 x 360</option>
+                <option value="480p">854 x 480</option>
+                <option value="720p" selected="selected">1280 x 720</option>
+                <option value="1080p">1920 x 1080</option>
+              </select>
+              <br>
+              <label for="camFovy">Canvas in Fullscreen</label>
+              <input type="checkbox" id="check"><br>
+              <label for="camFovy">Program in Fullscreen</label>
+              <input type="checkbox" id="programFull">
+                
+                <br>
+                <div id="divider">________________________________Camera_________________________________</div>
+                <div class="slider-container">
+                  <label for="camFovy">Camera Fovy</label>
+                  <input type="range" min="20" max="90" value="45" class="slider" id="camFovy">
+                  <span id="valLabelFovy">45</span>
+                </div>
+              <div class="slider-container">
+                <label for="camNearPlane">Camera Near Plane</label>
+                <input type="range" min="1" max="1000" value="1" class="slider" id="camNearPlane">
+                <span id="valLabelNear">1</span>
+              </div>
+              
+              <div class="slider-container">
+                <label for="camFarPlane">Camera Far Plane</label>
+                <input type="range" min="1" max="300" value="300" class="slider" id="camFarPlane">
+                <span id="valLableFar">300</span>
+              </div>
+              
+              <div class="slider-container">
+                <label for="camLightIntensity">Light Intensity</label>
+                <input type="range" min="0" max="100" value="34" class="slider" id="camLightIntensity">
+                <span id="valLabelLightIntens">0.34</span>
+              </div>
+              
+            <div id="divider">__________________________Choose a music video___________________________</div>
+            <label for="tv_program">Switch TV-Video:</label>
+              <select name="tv_program" id="tv_program">
+                <option value="number">The Number of the Beast</option>
+                <option value="hills">Run to the Hills</option>
+                <option value="trooper">The Trooper</option>
+                <option value="aces">Aces High</option>
+                <option value="cat">Cat Battle</option>
+                <option value="off" selected="selected">off</option>
+              </select>
+                <div class="slider-container">
+                <label for="audioSlider">Volume</label>
+                <input type="range" min="0" max="100" value="50" class="slider" id="audioSlider">
+                <span id="audioSliderLabel">0.5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <img class="loading" id="loading" src="images/loading_icon.gif" alt="Computer man" style="width:200px;height:200px;">
+        <canvas class="canvas" id="cg1-canvas" width="1280" height="720"></canvas>
+        <img
+            id="flag"
+            src=".\3dModels\union_jack\uniion_jack_flag_uv.jpg"
+            alt="flag"
+            width="0"
+            height="0"
+        />
+        <img
+            id="lance"
+            src=".\3dModels\union_jack\lance_flag_UV.jpg"
+            alt="flag"
+            width="0"
+            height="0"
+        />
+        <img
+            id="wwd"
+            src=".\3dModels\room\wall_with_door_uv.jpg"
+            alt="wwd"
+            width="0"
+            height="0"
+        />
+        <img
+            id="floor"
+            src=".\3dModels\room\floor_UV.jpg"
+            alt="floor"
+            width="0"
+            height="0"
+        />
+        <img
+            id="wwow"
+            src=".\3dModels\room\wall_with_one_window_uv.jpg"
+            alt="wwow"
+            width="0"
+            height="0"
+        />
+        <img
+            id="www"
+            src=".\3dModels\room\wall_without_windows_uv.jpg"
+            alt="www"
+            width="0"
+            height="0"
+        />
+        <img
+            id="wwtw"
+            src=".\3dModels\room\wall_with_two_windows_uv.jpg"
+            alt="wwtw"
+            width="0"
+            height="0"
+        />
+        <img
+            id="beam"
+            src=".\3dModels\room\door_uv.jpg"
+            alt="beam"
+            width="0"
+            height="0"
+        />
+        <img
+            id="knob"
+            src=".\3dModels\room\door_knob_uv.jpg"
+            alt="knob"
+            width="0"
+            height="0"
+        />
+        <img
+            id="lock"
+            src=".\3dModels\room\door_lock.jpg"
+            alt="lock"
+            width="0"
+            height="0"
+        />
+        <img
+            id="lamp"
+            src=".\3dModels\room\lamp_uv.jpg"
+            alt="lamp"
+            width="0"
+            height="0"
+        />
+        <img
+            id="bulb"
+            src=".\3dModels\room\bulb_uv.jpg"
+            alt="bulb"
+            width="0"
+            height="0"
+        />
+        <img
+            id="hull"
+            src=".\3dModels\spitfire\spitfireUV_high.jpg"
+            alt="hull"
+            width="0"
+            height="0"
+        />
+        <img
+            id="blade"
+            src=".\3dModels\spitfire\propeller_blade.jpg"
+            alt="blade"
+            width="0"
+            height="0"
+        />
+        <img
+            id="exhause"
+            src=".\3dModels\spitfire\exhause_uv.jpg"
+            alt="exhause"
+            width="0"
+            height="0"
+        />
+
+        <img
+            id="aces_high"
+            src=".\3dModels\paintings\Painting1_UV_aces_High.jpg"
+            alt="aces_high"
+            width="0"
+            height="0"
+        />
+
+        <img
+            id="trooper"
+            src=".\3dModels\paintings\Painting1_the_trooper.jpg"
+            alt="trooper"
+            width="0"
+            height="0"
+        />
+      </div>
+
+      <img
+            id="band"
+            src=".\3dModels\paintings\Painting1_band.jpg"
+            alt="band"
+            width="0"
+            height="0"
+        />
+      </div>
+
+      <img
+            id="a_matter_of_live_and_death"
+            src=".\3dModels\covers\UV_painting_3_a_matter_of_live_and_death.jpg"
+            alt="a_matter_of_live_and_death"
+            width="0"
+            height="0"
+      />
+      <img
+          id="brave_new_world"
+          src=".\3dModels\covers\UV_painting_3_brave_new_world.jpg"
+          alt="brave_new_world"
+          width="0"
+          height="0"
+      />
+      <img
+          id="fear_of_the_dark"
+          src=".\3dModels\covers\UV_painting_3_Fear_Of_The_Dark.jpg"
+          alt="fear_of_the_dark"
+          width="0"
+          height="0"
+      />
+      <img
+          id="iron_maiden"
+          src=".\3dModels\covers\UV_painting_3_Iron_Maiden.jpg"
+          alt="iron_maiden"
+          width="0"
+          height="0"
+      />
+      <img
+          id="killers"
+          src=".\3dModels\covers\UV_painting_3_killers.jpg"
+          alt="killers"
+          width="0"
+          height="0"
+      />
+      <img
+          id="no_prayer_for_the_dying"
+          src=".\3dModels\covers\UV_painting_3_no_prayer_for_the_dying.jpg"
+          alt="no_prayer_for_the_dying"
+          width="0"
+          height="0"
+      />
+      <img
+          id="number_of_the_beast"
+          src=".\3dModels\covers\UV_painting_3_Number_Of_The_Beast.jpg"
+          alt="number_of_the_beast"
+          width="0"
+          height="0"
+      />
+      <img
+          id="piece_of_mind"
+          src=".\3dModels\covers\UV_painting_3_piece_of_mind.jpg"
+          alt="piece_of_mind"
+          width="0"
+          height="0"
+      />
+      <img
+          id="powerslave"
+          src=".\3dModels\covers\UV_painting_3_powerslave.jpg"
+          alt="powerslave"
+          width="0"
+          height="0"
+      />
+      <img
+          id="senjutsu"
+          src=".\3dModels\covers\UV_painting_3_senjutsu.jpg"
+          alt="senjutsu"
+          width="0"
+          height="0"
+      />
+      <img
+          id="seventh_son"
+          src=".\3dModels\covers\UV_painting_3_seventh_son_of_a_seventh_son.jpg"
+          alt="seventh_son"
+          width="0"
+          height="0"
+      />
+      <img
+          id="somewhere_in_time"
+          src=".\3dModels\covers\UV_painting_3_somewhere_in_time.jpg"
+          alt="somewhere_in_time"
+          width="0"
+          height="0"
+      />
+      <img
+          id="book_of_souls"
+          src=".\3dModels\covers\UV_painting_3_the_book_of_souls.jpg"
+          alt="book_of_souls"
+          width="0"
+          height="0"
+      />
+      <img
+          id="final_frontier"
+          src=".\3dModels\covers\UV_painting_3_the_final_frontier.jpg"
+          alt="final_frontier"
+          width="0"
+          height="0"
+      />
+      <img
+          id="x_factor"
+          src=".\3dModels\covers\UV_painting_3_the_x_factor.jpg"
+          alt="x_factor"
+          width="0"
+          height="0"
+      />
+      <img
+          id="virtual_eleven"
+          src=".\3dModels\covers\UV_painting_3_virtual_eleven.jpg"
+          alt="virtual_eleven"
+          width="0"
+          height="0"
+      />
+
+      <img
+          id="dance_of_death"
+          src=".\3dModels\covers\UV_painting_3_dance_of_death.jpg"
+          alt="virtual_eleven"
+          width="0"
+          height="0"
+      />
+
+      <img
+        id="tv_case_uv"
+        src=".\3dModels\Fernseher\tv_case_uv.jpg"
+        alt="tv_case_uv"
+        width="0"
+        height="0"
+      />
+      <img
+          id="tv_controller_base_down"
+          src=".\3dModels\Fernseher\tv_controller_base_down.jpg"
+          alt="tv_controller_base_down"
+          width="0"
+          height="0"
+      />
+      <img
+          id="tv_controller_base_up"
+          src=".\3dModels\Fernseher\tv_controller_base_up.jpg"
+          alt="tv_controller_base_up"
+          width="0"
+          height="0"
+      />
+      <img
+          id="tv_controller"
+          src=".\3dModels\Fernseher\tv_controller_uv.jpg"
+          alt="tv_controller"
+          width="0"
+          height="0"
+      />
+      <img
+          id="tv_feed_uv"
+          src=".\3dModels\Fernseher\tv_feed_uv.jpg"
+          alt="tv_feed_uv"
+          width="0"
+          height="0"
+      />
+      <img
+          id="screen"
+          src=".\3dModels\Fernseher\screen.jpg"
+          alt="screen"
+          width="0"
+          height="0"
+      />
+
+     <img
+          id="sofa"
+          src=".\3dModels\sofa\sofa_stoff.jpg"
+          alt="sofa"
+          width="0"
+          height="0"
+      />
+
+      <img
+          id="glass_uv"
+          src=".\3dModels\Fernseher\glass_uv.png"
+          alt="glass_uv"
+          width="0"
+          height="0"
+      />
+        <video
+            id="cat_vid"
+            src=".\3dModels\Fernseher\cat2.mp4"
+            alt="cat_vid"
+            width="0"
+            height="0"
+            autoplay="false"
+            pause="true"
+            loop="true"
+            volume="0.5"
+        ></video>
+
+        <video
+            id="number_vid"
+            src=".\3dModels\Fernseher\number.mp4"
+            alt="number"
+            width="0"
+            height="0"
+            autoplay="false"
+            pause="true"
+            loop="true"
+            volume="0.5"
+        ></video>
+
+        <video
+            id="hills_vid"
+            src=".\3dModels\Fernseher\hills.mp4"
+            alt="hills"
+            width="0"
+            height="0"
+            autoplay="false"
+            pause="true"
+            loop="true"
+            volume="0.5"
+        ></video>
+
+        <video
+            id="trooper_vid"
+            src=".\3dModels\Fernseher\trooper.mp4"
+            alt="trooper"
+            width="0"
+            height="0"
+            autoplay="false"
+            pause="true"
+            loop="true"
+            volume="0.5"
+        ></video>
+
+        <video
+            id="aces_vid"
+            src=".\3dModels\Fernseher\aces.mp4"
+            alt="aces_vid"
+            width="0"
+            height="0"
+            autoplay="false"
+            pause="true"
+            loop="true"
+            volume="0.5"
+        ></video>
+
+    </body>
+</html>

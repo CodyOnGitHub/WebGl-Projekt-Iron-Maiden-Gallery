@@ -1,0 +1,21 @@
+# This file uses centimeters as units for non-parametric coordinates.
+
+mtllib wall_without_window.mtl
+g default
+v 99.385048 -0.444298 -75.263321
+v 99.385048 70.111855 -75.263321
+v 99.385048 70.111855 70.885498
+v 99.385048 -0.444298 70.885498
+vt 0.000962 0.001992
+vt 0.481808 0.001992
+vt 0.481808 0.998008
+vt 0.000962 0.998008
+vn -1.000000 0.000000 0.000000
+vn -1.000000 0.000000 0.000000
+vn -1.000000 0.000000 0.000000
+vn -1.000000 0.000000 0.000000
+s 1
+g wall_without_window room
+usemtl lambert3SG
+f 4/1/1 3/2/2 1/4/3
+f 1/4/3 3/2/2 2/3/4

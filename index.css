@@ -1,0 +1,219 @@
+body {
+  background-image: url("./images/background.jpg");
+  background-color: rgb(60, 85, 207); /* halbtransparent */
+  background-blend-mode: darken;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;  /* zentriert das Bild */
+  min-height: 100vh;             /* volle Bildschirmhöhe */
+  margin: 0;                     /* entfernt Standardabstand */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(14.0,66.0,91.0 1); /* Dunkles Overlay, 0.0–1.0 */
+  z-index: -1;
+}
+
+#cg1-canvas {
+  /* optional: Rahmen oder Schatten */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#headline {
+  font-family: "MaidenFont";
+  text-align: center;
+  color: red;
+  font-size: 50px;
+}
+
+@font-face {
+  font-family: "MaidenFont";
+  src: url("./images/maiden.ttf") format("truetype");
+}
+
+.content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* gap: 20px; Abstand zwischen Schrift und Canvas */
+}
+
+#vertical-text {
+  font-family: "MaidenFont";
+  color: yellow;
+  font-size: 95px;
+  writing-mode: vertical-rl; /* vertikal von oben nach unten */
+  transform: rotate(180deg); /* Dreht den Text, damit er wie im Beispiel ist */
+  text-align: center;
+}
+
+#pauseText {
+  position: absolute;
+  top: 100px; /* Abstand vom oberen Rand */
+  left: 50%;  /* zentriert horizontal */
+  transform: translateX(-50%); /* zentriert exakt */
+  color: red;
+  font-size: 40px;
+  font-family: "MaidenFont";
+  z-index: 10; /* über dem Canvas */
+}
+#header {
+    font-size: 70px;
+    margin-bottom: 2px;
+    text-align: center;
+    border-bottom: 2px solid red;
+    padding-bottom: 10px;
+}
+
+#SliderBlock{
+    font-size: 20px;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+}
+
+#valLabelFovy{
+    font-size: 20px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+#valLabelNear{
+  font-size: 20px;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+#valLabelFar{
+  font-size: 20px;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+#slidercontainer {
+  display: flex;
+  gap: 10px;
+}
+
+/* Test Code Für Slider Optik
+
+**/
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.slider-container label {
+  color: #fff;
+  font-weight: bold;
+  width: 160px;
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 200px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #ff0000, #ffcc00);
+  outline: none;
+  transition: background 0.3s;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider-container span {
+  min-width: 30px;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Slider Seitenmenü
+          |
+          ⋁
+**/
+
+/* Seitenmenü (unsichtbar am Anfang) */
+#sideMenu {
+  position: fixed;
+  top: 0;
+  right: -800px;
+  width: 750px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  color: rgb(237, 227, 227);
+  z-index: 20;
+  transition: right 0.4s ease-in-out;
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  font-family: "MaidenFont";
+}
+
+#sideMenu.active {
+  right: 0;
+}
+
+#menuContent {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#tv_program {
+  height: 30px;
+  font-size: 20px;
+}
+
+#res {
+  height: 30px;
+  font-size: 20px;
+}
+
+#divider {
+  margin-bottom: 10px;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.slider-container label {
+  flex: 1;
+  color: #f3eaea;
+  font-weight: bold;
+}
+
+.slider-container .slider {
+  flex: 2;
+}
+
+.slider-container span {
+  flex: 1;
+  text-align: right;
+  color: #eeede8;
+}
